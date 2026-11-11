@@ -76,6 +76,7 @@ I learn something every day, write it up in plain language, and commit it here. 
 | [Day 42](days/day-42-grounding-check.md) | A Grounding Check: Verify In Code, Not In The Prompt | The model returns an answer plus an exact quote; code verifies the quote is in the retrieved chunks and refuses otherwise. Fixed the fake-sourced answers the threshold couldn't catch |
 | [Day 43](days/day-43-native-tool-calling.md) | Native Tool Calling | The model returns a structured tool call (name + JSON arguments), my code runs the tool and sends the result back in a second call. Scratch script working; not yet in the live assistant |
 | [Day 44](days/day-44-tool-calling-loop-and-model-failures.md) | Tool Calls One At A Time, And Model Failures | The model asked for tools sequentially, so one round trip is not enough (needs a loop); a small model wrote a malformed tool name and Groq rejected it. Fixed by switching models; loop not built yet |
+| [Day 45](days/day-45-tool-calling-loop.md) | The Tool-Calling Loop | A capped loop that runs every tool call and sends results back; `run_tool` validates name and arguments in code. Without tool results the model invented a note and a date. Scratch script, not yet in the live assistant |
 
 *(This table grows as I progress. Days 23-27 notes were drafted retroactively from actual commits/tests and reviewed before being added here.)*
 

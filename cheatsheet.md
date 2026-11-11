@@ -420,6 +420,8 @@ n tokens → n² attention computations. 10x more tokens = 100x more compute. Th
 - **Several tool calls (Day 44):** a model may request tools one at a time, so a fixed two-call script stops too early; the real shape is a capped loop (ask, run any `tool_calls`, append results, ask again, stop on plain `content`).
 - **Malformed tool calls (Day 44):** `openai/gpt-oss-20b` wrote the tool name `get_time<|channel|>commentary`; Groq rejected it (`tool_use_failed`). At `temperature=0` a retry repeats it, so change one thing (model, tool, prompt). List real models with `client.models.list()` and keep the model name in one constant.
 
+- **The loop (Day 45):** `for step in range(5)`: call the model; no `tool_calls` means print `content` and stop; else append the assistant message, run every call through a validating `run_tool`, append one `role: "tool"` message per `tool_call_id`. Without the tool results the model invents them (a fake note and date), because a gap in the conversation gets filled with fiction. Return error strings from `run_tool` instead of raising; return full facts (date and time).
+
 ## Repo Assistant — Current Architecture (as of Day 42)
 
 ```
