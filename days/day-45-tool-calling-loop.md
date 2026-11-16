@@ -28,3 +28,12 @@
 - Wrap `json.loads(c.function.arguments)` in `try/except` (the model's JSON can be broken); say something when the loop hits the step cap without an answer.
 - Revision still owed: statelessness of call 2, embedding threshold scale, rate-limit count (second correct), `arguments` as a JSON string.
 - Then: replace `model_plan_action` in the assistant with tool calling (in `day-27/awesome-project`, copying helpers, not importing), then MCP.
+
+## Added on 2026-11-16 (hardening the loop)
+
+- `try/except json.JSONDecodeError` around `json.loads(arguments)`, with `args = {}` in the `except`. Without it, a failed parse leaves `args` holding the previous call's value (or undefined), so a tool can silently run with the wrong tool's inputs.
+- `for ... else`: the `else` lines up with the `for` and runs only if the loop finished without `break`. Used for "gave up after 5 steps". Mis-indented one level deeper it attaches to the inner loop and prints every round.
+- `try/except groq.BadRequestError` around the model call with `continue` (uses one of the 5 steps as the retry). `qwen/qwen3.8-27b` sometimes writes a mangled tool name (`read Day_note`) and Groq returns `400 tool_use_failed`; the same input worked on the next run, so even at `temperature=0` the output can vary and a retry helps. (The three identical failures from `gpt-oss-20b` were not random.)
+- `except groq.BadRequestError` evaluates the name only when an error occurs, so a missing `import groq` hides until the failure it was meant to handle.
+- I said an earlier crash was "failure A"; the same error appeared with correct code, so it was the glitch. Test the guess before stating it.
+- Statelessness check: sending tool results without the model's own `tool_calls` message still worked on Groq with Qwen (my prediction of an API error was wrong), but stricter providers may reject it. Send all three parts.

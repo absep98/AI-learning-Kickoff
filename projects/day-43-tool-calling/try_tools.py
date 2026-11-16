@@ -3,6 +3,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "day-27" / "awesome-project"))
 from assistant import groq_client
 import json
+import groq
 from datetime import datetime
 MODEL = "qwen/qwen3.8-27b"
 days_dir = Path(__file__).parent.parent.parent / "days"
@@ -53,12 +54,17 @@ question = "what did i learn on day 42, and what time is it?"
 messages = [{"role": "user", "content": question}]
 
 for step in range(5):
-    result = groq_client.chat.completions.create(
-        model = MODEL,
-        temperature = 0,
-        messages = messages,
-        tools = TOOLS,
-    )
+    try:
+        result = groq_client.chat.completions.create(
+                model = MODEL,
+                temperature = 0,
+                messages = messages,
+                tools = TOOLS,
+            )
+    except groq.BadRequestError as err:
+        print('model error, retrying:', err.code)
+        continue
+
     msg = result.choices[0].message
     
     if not msg.tool_calls:
@@ -66,10 +72,16 @@ for step in range(5):
         break
     messages.append(msg)
     for c in msg.tool_calls:
-        args = json.loads(c.function.arguments)
+        try:
+            args = json.loads(c.function.arguments)
+        except json.JSONDecodeError as err:
+            args = {}
+            print("caught:", err) 
         out = run_tool(c.function.name, args)
         messages.append({"role": "tool", "tool_call_id": c.id, "content": out})
-
+        args = {}
+else:
+    print("gave up after 5 steps")
 
 print(run_tool("read_day_note", {"day": "forty-two"}))
 print(run_tool("read_day_note", {"day": 42})[:100])
