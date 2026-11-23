@@ -77,6 +77,7 @@ I learn something every day, write it up in plain language, and commit it here. 
 | [Day 43](days/day-43-native-tool-calling.md) | Native Tool Calling | The model returns a structured tool call (name + JSON arguments), my code runs the tool and sends the result back in a second call. Scratch script working; not yet in the live assistant |
 | [Day 44](days/day-44-tool-calling-loop-and-model-failures.md) | Tool Calls One At A Time, And Model Failures | The model asked for tools sequentially, so one round trip is not enough (needs a loop); a small model wrote a malformed tool name and Groq rejected it. Fixed by switching models; loop not built yet |
 | [Day 45](days/day-45-tool-calling-loop.md) | The Tool-Calling Loop | A capped loop that runs every tool call and sends results back; `run_tool` validates name and arguments in code. Without tool results the model invented a note and a date. Scratch script, not yet in the live assistant |
+| [Day 46](days/day-46-mcp-server.md) | My First MCP Server | Moved `read_day_note` into a separate MCP server (`MCPServer`, `@mcp.tool()`), tested it in the MCP Inspector and registered it with Claude Code. mcp 2.x renamed FastMCP; a server loads fine and fails only when a tool runs |
 
 *(This table grows as I progress. Days 23-27 notes were drafted retroactively from actual commits/tests and reviewed before being added here.)*
 

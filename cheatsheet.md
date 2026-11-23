@@ -422,6 +422,8 @@ n tokens → n² attention computations. 10x more tokens = 100x more compute. Th
 
 - **The loop (Day 45):** `for step in range(5)`: call the model; no `tool_calls` means print `content` and stop; else append the assistant message, run every call through a validating `run_tool`, append one `role: "tool"` message per `tool_call_id`. Without the tool results the model invents them (a fake note and date), because a gap in the conversation gets filled with fiction. Return error strings from `run_tool` instead of raising; return full facts (date and time).
 
+- **MCP (Day 46):** tools live in a separate server any MCP client can list and call (server, client, model are three roles). `MCPServer("name")`, `@mcp.tool()` (docstring = description, type hints = schema), `mcp.run()`. Test with the MCP Inspector; register with `claude mcp add name -- python /full/path/server.py`, check with `claude mcp list`. mcp 2.x renamed `FastMCP` to `MCPServer`. A server can start fine and fail only when a tool runs.
+
 ## Repo Assistant — Current Architecture (as of Day 42)
 
 ```

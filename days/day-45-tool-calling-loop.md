@@ -25,7 +25,7 @@
 
 ## Where we left off
 
-- Wrap `json.loads(c.function.arguments)` in `try/except` (the model's JSON can be broken); say something when the loop hits the step cap without an answer.
+- (Done on 2026-11-16, see below) wrap `json.loads` in `try/except` and report hitting the step cap.
 - Revision still owed: statelessness of call 2, embedding threshold scale, rate-limit count (second correct), `arguments` as a JSON string.
 - Then: replace `model_plan_action` in the assistant with tool calling (in `day-27/awesome-project`, copying helpers, not importing), then MCP.
 
