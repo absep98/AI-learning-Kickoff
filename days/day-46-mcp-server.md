@@ -29,8 +29,15 @@
 2. Used the file name (`try_tools.py`) as a variable name, then a different name than the one the function used (`days_dir`).
 3. Could not say what is different about where the tool lives, or why a separate server is useful (reuse, one place to fix, separation).
 
+## Client test result (2026-11-23)
+
+- A first chat answered "what did I learn on day 42?" by reading the file with Claude Code's own `Glob`/`Read` tools. The built-in tools competed with my MCP tool, so that was not a test of the server.
+- Asking by name ("use the `read_day_note` tool from the `notes` MCP server") in a new chat did not find it at first: a project `.mcp.json` is read only from the folder the session was opened in. The server was defined in `projects/day-46-mcp/.mcp.json`, but the chat was opened at the repo root.
+- Fix: run `claude mcp add --scope project notes -- python <full path>/notes_server.py` **from the repo root** (writes a root `.mcp.json`), reload the window, start a new chat. Then the chat showed a tool call `Notes [read_day_note]` whose output was the real Day 42 note. MCP works end to end.
+- The `.mcp.json` files contain an absolute local path, so they are not committed.
+
 ## Where we left off
 
-- Test the server from a fresh Claude Code chat ("what did I learn on day 42?") and note which tool call appears.
+- (Done, see above.) A client can discover and call the server.
 - Revision block owed (six sessions); open topics: tool-call safety (what validation stops and what it doesn't), `quote_in_context` proves existence not support, embedding threshold scale, `arguments` is a JSON string.
 - Next ideas: give the MCP server a second tool that takes a search term; call my server from my own Python client; then replace `model_plan_action` in the live assistant with tool calling.
